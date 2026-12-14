@@ -28,7 +28,8 @@ const allowedOrigins = [
   'http://127.0.0.1:5173',
   'http://localhost:5000',
   'http://127.0.0.1:5000',
-];
+  process.env.CORS_ORIGIN,
+].filter(Boolean);
 
 app.use(
   cors({
@@ -37,7 +38,7 @@ app.use(
       if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== 'production') {
         callback(null, true);
       } else {
-        callback(null, true); // Permissive in dev/testing, can be restricted via CORS_ORIGIN
+        callback(new Error('Not allowed by CORS'));
       }
     },
     credentials: true,

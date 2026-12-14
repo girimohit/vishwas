@@ -2,7 +2,8 @@ import axios from 'axios';
 
 const API_BASE = '/api/agreements';
 
-// Configure Axios defaults to pass cookies with requests
+// Configure Axios defaults to use VITE_API_URL in production and pass cookies with requests
+axios.defaults.baseURL = import.meta.env.VITE_API_URL || '';
 axios.defaults.withCredentials = true;
 
 const getAuthHeaders = (token) => {
